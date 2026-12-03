@@ -1,0 +1,154 @@
+Saldofest – Buchungsexport im DATEV-Format und E-Rechnung für WooCommerce
+=========================================================================
+
+Copyright (C) 2026 Christian Maluszycki, Saldofest
+
+Dieses Programm ist freie Software. Sie können es unter den Bedingungen der
+GNU General Public License, wie von der Free Software Foundation
+veröffentlicht, weitergeben und/oder verändern, entweder gemäß Version 2 der
+Lizenz oder (nach Ihrer Wahl) jeder späteren Version.
+
+SPDX-Kennung: GPL-2.0-or-later. Der Wortlaut der Version 2 liegt als LICENSE
+bei.
+
+
+Haftung und Gewährleistung für das Plugin
+-----------------------------------------
+
+Saldofest überlässt Ihnen das Plugin unentgeltlich. Für Schäden aus seiner
+Nutzung haften wir nur bei Vorsatz und grober Fahrlässigkeit, für Sach- und
+Rechtsmängel nur, wenn wir einen Mangel arglistig verschwiegen haben
+(§§ 521, 523, 524 BGB). Nutzen Sie das Plugin im Zusammenhang mit dem
+kostenpflichtigen Dienst (Übertragung von Bestellungen, Einstellungen,
+Kontenzuordnung und Belegen an den Dienst) oder läuft für Ihr Konto ein
+Abonnement des Dienstes, gilt für Schäden aus der Nutzung des Plugins statt
+des vorigen Satzes § 13 der Nutzungsbedingungen des Dienstes entsprechend;
+so bestimmt es deren § 2 Abs. 5. Unberührt bleiben die Haftung für Schäden
+aus der Verletzung des Lebens, des Körpers oder der Gesundheit und die
+Haftung nach dem Produkthaftungsgesetz. Prüfen Sie Buchungsstapel und
+Rechnungen, bevor Sie sie an Ihre Kanzlei oder Ihre Kundschaft weitergeben.
+
+Die Abschnitte 11 und 12 der GPL schließen die Gewährleistung aus, soweit
+das anwendbare Recht es zulässt. Für Nutzer in Deutschland gilt die Regel
+oben; für das Plugin allein gibt sie das Schenkungsrecht des BGB wieder, für
+die Nutzung mit dem kostenpflichtigen Dienst verweist sie auf dessen
+Nutzungsbedingungen.
+
+
+Mitgelieferte Fremdbestandteile
+-------------------------------
+
+14 Bibliotheken – 13 unter einer permissiven Lizenz, 1 unter einer
+Copyleft-Lizenz (setasign/tfpdf, LGPL-2.1) – und die Laufzeit von Composer.
+Der Bau zieht sie mit php-scoper in den Namensraum Saldofest\Vendor um,
+damit ein zweites Plugin mit derselben Bibliothek keinen schweren Fehler
+auslöst. Der Lizenztext jedes Bestandteils liegt in seinem Verzeichnis unter
+vendor-prefixed/vendor/.
+
+  doctrine/instantiator                               2.0.0     MIT
+  doctrine/lexer                                      3.0.3     MIT
+  goetas-webservices/xsd2php-runtime                  0.2.18    MIT
+  horstoeko/mimedb                                    v1.0.8    MIT
+  horstoeko/stringmanagement                          v1.0.12   MIT
+  horstoeko/zugferd                                   v1.0.135  MIT
+  jms/metadata                                        2.9.0     MIT
+  jms/serializer                                      3.32.9    MIT
+  setasign/fpdf                                       1.9.0     MIT
+  setasign/fpdi                                       v2.6.10   MIT
+  setasign/tfpdf                                      v1.34     LGPL-2.1
+  symfony/deprecation-contracts                       v3.8.1    MIT
+  symfony/polyfill-ctype                              v1.37.0   MIT
+  symfony/yaml                                        v6.4.50   MIT
+  Composer-Laufzeit (ClassLoader, InstalledVersions)  -         MIT
+
+  horstoeko/zugferd
+      Erzeugt die Rechnungsdaten (CII-XML) und bettet sie als PDF/A-3 ein.
+      Alle übrigen Bibliotheken dieser Liste sind ihre Abhängigkeiten.
+
+  setasign/fpdf
+      Die Paketangaben nennen MIT; die beiliegende license.txt trägt die
+      FPDF-Hauslizenz – ebenfalls permissiv, aber nicht wortgleich MIT.
+      Maßgeblich ist die beiliegende Datei.
+
+  setasign/tfpdf
+      FPDF mit Unicode-Schriften; damit wird die Rechnungsseite gesetzt. Die
+      LGPL 2.1 erlaubt in Abschnitt 3, die Bibliothek unter der GPL Version
+      2 oder später weiterzugeben. Das Paket bringt keinen Lizenztext mit;
+      der Wortlaut der LGPL 2.1 liegt daneben (LICENSE-LGPL-2.1.txt). Die
+      Beispiele und Schriften des Pakets gehen nicht mit.
+
+  Composer-Laufzeit (ClassLoader, InstalledVersions)
+      Lädt die Klassen der Bibliotheken. InstalledVersions bleibt ohne
+      Präfix und wird beim Bau durch die Fassung aus dem Bau ersetzt.
+
+
+Mitgelieferte Schrift
+---------------------
+
+  Liberation Sans  2.1.5  OFL-1.1
+      Die Schrift der Rechnungs-PDF. PDF/A-3 verlangt, dass jede Schrift
+      eingebettet ist; jede Rechnung bettet genau die Glyphen ein, die sie
+      braucht. Die Schnitte gehen als „SfInvoiceSans“ hinaus: Die Lizenz
+      nennt „Liberation“ als Reserved Font Name, und OFL 1.1 Abs. 3
+      verbietet einer veränderten Fassung, ihn zu benutzen – das Umschreiben
+      der Namenstabelle und jede eingebettete Teilschrift ist eine
+      veränderte Fassung nach Abs. 1. Urheber- und Lizenzeinträge bleiben
+      unverändert. Lizenztext und Herkunft: fonts/LICENSE-OFL-1.1.txt und
+      fonts/README.md. Die OFL 1.1 ist mit der GPL nicht verträglich: Die
+      Schrift steht nicht unter der GPL des Plugins, sondern bleibt unter
+      der OFL 1.1. Sie liegt als eigene Dateien mit eigenem Lizenztext neben
+      dem Code und ist nicht in ihn eingebaut.
+
+
+Dateien fremder Herkunft in der E-Rechnungs-Bibliothek
+------------------------------------------------------
+
+horstoeko/zugferd bringt Dateien mit, die nicht von horstoeko selbst stammen
+und in jede Rechnung einfließen oder sie prüfen:
+
+  vendor-prefixed/vendor/horstoeko/zugferd/src/assets/facturx_extension_schema.xml
+      Herkunft: Beispiel der PDFlib GmbH (2013-2014); gibt das
+      Erweiterungsschema wieder, das die Factur-X-/ZUGFeRD-Spezifikation
+      vorschreibt; in der Bibliothek heißt die Datei
+      facturx_extension_schema.xmp.
+      Bedingung: reist als Teil von horstoeko/zugferd (MIT) mit.
+
+  vendor-prefixed/vendor/horstoeko/zugferd/src/assets/sRGB2014.icc
+      Herkunft: International Color Consortium, 2015 (sRGB IEC61966-2.1).
+      Bedingung: vom ICC zur freien Weitergabe und Einbettung freigegeben.
+
+  vendor-prefixed/vendor/horstoeko/zugferd/src/schema/
+      Herkunft: XML-Schemata (XSD) und Schematron-Regeln der
+      Factur-X-/ZUGFeRD-Spezifikation, herausgegeben von FNFE-MPE
+      (Frankreich) und FeRD (Deutschland); die Schemata FACTUR-X_*.xsd prüft
+      das Plugin vor jedem Versand einer Rechnung.
+      Bedingung: reisen als Teil von horstoeko/zugferd (MIT) mit; die
+      Dateien selbst tragen keinen Lizenzvermerk.
+
+
+Veränderungen an mitgelieferten Bibliotheken
+--------------------------------------------
+
+Außer dem Umzug in den Namensraum Saldofest\Vendor ändert der Bau zwei
+Stellen von horstoeko/zugferd inhaltlich und benennt eine Datei um:
+
+  - Die Bibliothek setzt die Namensräume ihrer Datenklassen zur Laufzeit aus
+    Zeichenketten zusammen („horstoeko\zugferd\entities“, in PHP und in den
+    JMS-Metadaten im YAML-Format). Diese Zeichenketten bekommen das Präfix,
+    damit die Klassen gefunden werden.
+  - Relative Namensraumteile (qdt, ram, rsm, udt – benannt nach den Präfixen
+    der Rechnungs-XML), die die Bibliothek erst zur Laufzeit an diesen
+    Namensraum hängt, nimmt der Bau vom Präfix wieder aus; sonst stünde das
+    Präfix doppelt darin.
+  - Das Erweiterungsschema der XMP-Metadaten
+    (src/assets/facturx_extension_schema.xmp) heißt im Paket
+    facturx_extension_schema.xml. Sein Inhalt ist unverändert XML; das
+    Plugin nennt der Bibliothek den Namen über deren Einstellung
+    ZugferdSettings::setXmpMetaDataFilename().
+
+
+Lizenztext
+----------
+
+LICENSE ist der Wortlaut von https://www.gnu.org/licenses/gpl-2.0.txt,
+SHA-256 8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643.

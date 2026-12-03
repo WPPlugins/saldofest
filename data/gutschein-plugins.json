@@ -1,0 +1,38 @@
+{
+  "_meta": "Woran Saldofest einen Geschenkgutschein erkennt, wenn der Shop das Produkt nicht selbst gekennzeichnet hat (Paket 3, DECISIONS [801], LGP-5156-009, LGP-0426-002). Die eigene Markierung `_saldofest_gutschein` (mehrzweck | einzweck) am Produkt geht immer vor; ein Gutschein, den nur eine Erweiterung kennzeichnet, gilt als Mehrzweck-Gutschein. Daten, nicht Code: Ergaenzungen brauchen keinen Release. `geprueft` sagt, ob das Format am Quelltext oder an einer laufenden Installation der Erweiterung bestaetigt ist - bei keinem Eintrag ist es das (keine Testlizenz, Spur C in [797]); die Eintraege stammen aus der Herstellerdokumentation und den Befunden. Eine Probe am echten WooCommerce bildet sie nach (`e2e/plugin/assert-gutschein.php`).",
+  "produkt_meta": [
+    {
+      "key": "_gift_card",
+      "kennwert": "yes",
+      "plugin": "WooCommerce Gift Cards (woocommerce.com)",
+      "why": "Die offizielle Erweiterung macht ein einfaches oder variables Produkt per Haken „Gift card“ zur Geschenkkarte und haelt das als Produkt-Metafeld. Eine verkaufte Karte ist ein Wertguthaben fuer das ganze Sortiment, also ein Mehrzweck-Gutschein (§ 3 Abs. 15 UStG).",
+      "quelle": "Herstellerdokumentation https://woocommerce.com/document/gift-cards/ (Produkt-Haken „Gift card“); Metaschluessel nach DECISIONS [797] 5 und LGP-0288-003",
+      "geprueft": false
+    }
+  ],
+  "produkt_typen": [
+    {
+      "typ": "pw-gift-card",
+      "plugin": "PW WooCommerce Gift Cards (Pimwick)",
+      "why": "Die Erweiterung legt einen eigenen Produkttyp „PW Gift Card“ an; die Betraege sind Varianten davon. Eine Variante wird ueber ihr Elternprodukt erkannt.",
+      "quelle": "wordpress.org/plugins/pw-woocommerce-gift-cards (Produkttyp „PW Gift Card“); der Schluessel `pw-gift-card` ist nicht am Quelltext bestaetigt",
+      "geprueft": false
+    },
+    {
+      "typ": "gift-card",
+      "plugin": "YITH WooCommerce Gift Cards",
+      "why": "Die Erweiterung fuehrt Geschenkkarten als eigenen Produkttyp.",
+      "quelle": "Herstellerdokumentation YITH WooCommerce Gift Cards (Produkttyp „Gift card“); der Schluessel `gift-card` ist nicht am Quelltext bestaetigt",
+      "geprueft": false
+    }
+  ],
+  "einloesung_positionen": [
+    {
+      "typ": "gift_card",
+      "plugin": "WooCommerce Gift Cards (woocommerce.com)",
+      "why": "Laut Hersteller wird eine eingeloeste Karte nicht als Rabatt gefuehrt: Positionen und Steuer bleiben, die Erweiterung senkt die Bestellsumme („modifies the order total of every order that is paid with gift cards, partially or fully“) und haengt die angewandte Karte als Bestellposition an. Saldofest zaehlt die Differenz zwischen Positionen und Bestellsumme als mit dem Gutschein bezahlt. Gelesen wird die Positionsart in der Tabelle `woocommerce_order_items`, ohne die Klassen der Erweiterung: Ohne sie liefert `WC_Order::get_items( 'gift_card' )` nichts (WooCommerce 11.2.1 kennt die Gruppe einer fremden Art nur ueber den Filter `woocommerce_order_type_to_group`, und `WC_Order_Factory::get_order_item()` gibt ohne Klasse `false`).",
+      "quelle": "Herstellerdokumentation https://woocommerce.com/document/gift-cards/faq/ („How are prepaid gift cards accounted for?“, abgerufen 25.09.2026 laut LGP-0426-002); die Positionsart `gift_card` ist nicht an der Erweiterung bestaetigt",
+      "geprueft": false
+    }
+  ]
+}

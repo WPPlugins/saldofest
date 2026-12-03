@@ -1,0 +1,324 @@
+/*
+ * Saldofest admin page. WordPress' own admin styles carry the page; these rules only add what its
+ * building blocks lack. Everything is scoped to `.sf-wrap`, the page wrapper. The rules of the state
+ * pills stand at the end, in the block the generator writes from the state table - the same table that
+ * gives the Saldofest app its pill colours.
+ */
+
+/* Form fields stay light under a dark operating system, as in the Saldofest app and on the website. */
+.sf-wrap {
+	color-scheme: light;
+}
+
+/* A jump target is marked, follows the admin colour scheme, and does not land behind the toolbar. */
+.sf-wrap :target {
+	outline: 3px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 3px;
+	scroll-margin-top: 64px;
+}
+
+/* Confirmation boxes are hidden only where a script can open them again (WordPress sets `js` on the body). */
+body.js .sf-wrap .sf-bestaetigung {
+	display: none;
+}
+
+body.no-js .sf-wrap .sf-nur-mit-js {
+	display: none;
+}
+
+body.no-js .sf-wrap dialog {
+	display: block;
+}
+
+/* Disclosure rows and lone links in table cells reach a 24 px target (WCAG 2.5.8). */
+.sf-wrap summary {
+	padding: 4px 0;
+	cursor: pointer;
+}
+
+.sf-wrap summary:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: 2px;
+}
+
+/* The negative margin keeps the row height and the baseline of the row; the padding still counts as target. */
+.sf-wrap td > a:only-child,
+.sf-wrap th > a:only-child {
+	display: inline-block;
+	padding: 4px 0;
+	margin: -4px 0;
+	min-width: 24px;
+}
+
+/* The same for the invoice number: it stands in <strong> like WooCommerce's order number, and a cancellation adds
+   a note after it. */
+.sf-wrap td > strong:first-child > a:only-child {
+	display: inline-block;
+	padding: 4px 0;
+	margin: -4px 0;
+	min-width: 24px;
+}
+
+/* A link in a table cell is recognisable without colour (WCAG 1.4.1). */
+.sf-wrap td a:not(.button):not(.button-link) {
+	text-decoration: underline;
+}
+
+.sf-wrap .button-link {
+	display: inline-block;
+	padding: 8px 0;
+}
+
+.sf-wrap label:has(> input[type="checkbox"]),
+.sf-wrap label:has(> input[type="radio"]) {
+	display: inline-block;
+	padding: 3px 0;
+}
+
+/* High-contrast mode removes backgrounds; borderless buttons would read as plain text. */
+@media (forced-colors: active) {
+	.sf-wrap .button-link,
+	.sf-wrap input[type="file"] {
+		border: 1px solid;
+	}
+}
+
+/* Numbers and amounts: right-aligned, equal-width digits, never broken - the column head too. */
+.sf-wrap .sf-zahl {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Form findings: the field and its sentence in WordPress' error red. */
+.sf-wrap .sf-ungueltig {
+	border-color: #b32d2e;
+}
+
+.sf-wrap .sf-feldfehler {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+/* Step bars of the two assistants: every step on the same baseline, done steps as buttons. */
+.sf-wrap .sf-schritte {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 20px;
+}
+
+.sf-wrap .sf-schritte li {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	margin: 0;
+	color: #646970;
+}
+
+.sf-wrap .sf-schritte li[aria-current="step"] {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.sf-wrap .sf-schritte .button-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 6px;
+}
+
+/* Label-value pairs: the label column has a share, not a typed width per cell. */
+.sf-wrap table.sf-paar td:first-child {
+	width: 40%;
+	color: #50575e;
+}
+
+.sf-wrap table.sf-paar-breit td:first-child {
+	width: 55%;
+}
+
+/* Sub-navigation inside a tab. WordPress draws `subsubsub` links inline, 20 px high; as blocks they keep their
+   line height and reach the 24 px target (WCAG 2.5.8). */
+.sf-wrap .sf-unterreiter {
+	margin: 16px 0 0;
+}
+
+.sf-wrap .sf-unterreiter .subsubsub a {
+	display: inline-block;
+}
+
+/* Phone width (WordPress' own break at 782 px): tables scroll inside themselves, the page does not. */
+@media (max-width: 782px) {
+	.sf-wrap table.widefat {
+		display: block;
+		overflow-x: auto;
+		max-width: 100% !important;
+		position: relative;
+	}
+
+	.sf-wrap .regular-text,
+	.sf-wrap textarea,
+	.sf-wrap select {
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+
+	.sf-wrap input[type="file"] {
+		width: 100%;
+		box-sizing: border-box;
+	}
+
+	/* A button carrying a file name may wrap instead of running off the screen. */
+	.sf-wrap .button {
+		white-space: normal;
+		overflow-wrap: anywhere;
+		max-width: 100%;
+		height: auto;
+		line-height: 1.4;
+		padding-top: 10px;
+		padding-bottom: 10px;
+	}
+
+	.sf-wrap table.sf-paar,
+	.sf-wrap table.sf-paar tbody,
+	.sf-wrap table.sf-paar tr,
+	.sf-wrap table.sf-paar td {
+		display: block;
+	}
+
+	.sf-wrap table.sf-paar td:first-child {
+		width: auto;
+		padding-bottom: 0;
+	}
+
+	.sf-wrap table.sf-paar td {
+		padding: 4px 10px;
+	}
+
+	.sf-wrap table.sf-paar tr {
+		padding: 6px 0;
+	}
+}
+
+/*
+ * Stacked tables (`sf-stapel`): up to 1024 px every row becomes a block. The column heads stay for screen
+ * readers; a cell with `data-label` shows its column name in front of the value.
+ */
+@media (max-width: 1024px) {
+	.sf-wrap table.sf-stapel,
+	.sf-wrap table.sf-stapel tbody,
+	.sf-wrap table.sf-stapel tr,
+	.sf-wrap table.sf-stapel td {
+		display: block;
+	}
+
+	.sf-wrap table.sf-stapel thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+
+	.sf-wrap table.sf-stapel tbody tr {
+		padding: 6px 0;
+	}
+
+	.sf-wrap table.sf-stapel td {
+		padding: 4px 10px;
+	}
+
+	.sf-wrap table.sf-stapel td.sf-zahl {
+		text-align: left;
+		white-space: normal;
+	}
+
+	.sf-wrap table.sf-stapel td[data-label]::before {
+		content: attr(data-label) ": ";
+		font-weight: 600;
+		color: #50575e;
+	}
+}
+
+/* A folded group of cases: the heading is the switch. */
+.sf-wrap .sf-gruppe > summary h2 {
+	display: inline;
+}
+
+/* The action menu of a table row: one keyboard stop while folded. */
+.sf-wrap .sf-aktionen ul {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sf-wrap .sf-aktionen li {
+	margin: 0;
+	padding: 0;
+}
+
+/* Each entry of the open menu is a target of its own: 24 px high at least (WCAG 2.5.8). */
+.sf-wrap .sf-aktionen li > a {
+	display: inline-block;
+	padding: 4px 0;
+}
+
+/* BEGIN GENERATED: state pills from the state table (zustaende.json) - do not edit by hand. */
+.sf-wrap .sf-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	border-radius: 999px;
+	padding: 0 10px;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+.sf-wrap .sf-pill::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: currentColor;
+	flex: none;
+}
+
+@media (forced-colors: active) {
+	.sf-wrap .sf-pill {
+		border: 1px solid;
+	}
+}
+
+.sf-wrap .sf-pill--ok {
+	background: #e9f4ec;
+	color: #1e7b34;
+}
+
+.sf-wrap .sf-pill--warn {
+	background: #fcf3e1;
+	color: #8a5b00;
+}
+
+.sf-wrap .sf-pill--err {
+	background: #fbeceb;
+	color: #b3261e;
+}
+
+.sf-wrap .sf-pill--neutral {
+	background: #fafbfa;
+	color: #5b6560;
+	border: 1px solid #e2e7e4;
+}
+
+.sf-wrap .sf-pill--accent {
+	background: #e7f1ee;
+	color: #0e5a4a;
+}
+/* END GENERATED: state pills */

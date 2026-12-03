@@ -1,0 +1,272 @@
+{
+  "_meta": "Die Umsatzsteuersätze der EU-Mitgliedstaaten, wörtlich aus der Quelle übernommen (Paket 9, LGP-1006-002). Die Prüfliste nennt einen OSS-Satz, den das Lieferland nach dieser Liste nicht kennt (G49, gelb, Checks\\EuSaetze) - etwa AT 2 % statt 20 %. 0 % ist überall möglich (Befreiung, innergemeinschaftliche Lieferung, Ausfuhr) und wird nie gemeldet. Ein Land, das hier fehlt, und eine Datei, die fehlt oder sich nicht lesen lässt, lassen die Regel schweigen. Griechenland steht wie in der Quelle unter EL; WooCommerce führt es als GR. Den Tag der Wiedervorlage führt das Register fixtures/claims/normfassungen.json (eu-ust-saetze), und von dort steht er im Tagesbericht des Betreibers; wer die Sätze neu liest, ändert hier stand_der_quelle und abgerufen und dort Fassung, Prüftag und Wiedervorlage (saas/tests/normfassungen.test.ts hält beide zusammen).",
+  "quelle": "Europäische Kommission, Your Europe: „VAT rates applied in EU member countries“, https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm",
+  "stand_der_quelle": "2026-07-13",
+  "abgerufen": "2026-11-03",
+  "wiedervorlage": "Halbjährlich und bei jeder angekündigten Satzänderung eines Mitgliedstaats die Quelle neu lesen; die Seite sagt selbst, die geltenden Sätze seien bei der Steuerverwaltung des Landes zu prüfen.",
+  "grenzen": [
+    "Regionale Sätze fehlen (z. B. Azoren, Madeira, Kanaren, Helgoland – die Quelle nimmt Gebiete mit eigenen Sätzen aus).",
+    "Nullsätze und Befreiungen führt die Quelle nur bei CZ und DK; 0 % ist überall möglich (Befreiung, innergemeinschaftliche Lieferung, Ausfuhr).",
+    "Die Quelle führt Griechenland unter dem MwSt-Kürzel EL; WooCommerce führt es als GR."
+  ],
+  "saetze": {
+    "AT": {
+      "normal": 20,
+      "ermaessigt": [
+        10,
+        13
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": [
+        13
+      ]
+    },
+    "BE": {
+      "normal": 21,
+      "ermaessigt": [
+        6,
+        12
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": [
+        12
+      ]
+    },
+    "BG": {
+      "normal": 20,
+      "ermaessigt": [
+        9
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "CY": {
+      "normal": 19,
+      "ermaessigt": [
+        5,
+        9
+      ],
+      "stark_ermaessigt": [
+        3
+      ],
+      "zwischensatz": []
+    },
+    "CZ": {
+      "normal": 21,
+      "ermaessigt": [
+        12,
+        0
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "DE": {
+      "normal": 19,
+      "ermaessigt": [
+        7
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "DK": {
+      "normal": 25,
+      "ermaessigt": [
+        0
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "EE": {
+      "normal": 24,
+      "ermaessigt": [
+        9
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "EL": {
+      "normal": 24,
+      "ermaessigt": [
+        6,
+        13,
+        17
+      ],
+      "stark_ermaessigt": [
+        4
+      ],
+      "zwischensatz": []
+    },
+    "ES": {
+      "normal": 21,
+      "ermaessigt": [
+        10
+      ],
+      "stark_ermaessigt": [
+        4
+      ],
+      "zwischensatz": []
+    },
+    "FI": {
+      "normal": 25.5,
+      "ermaessigt": [
+        10,
+        13.5
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "FR": {
+      "normal": 20,
+      "ermaessigt": [
+        5.5,
+        10
+      ],
+      "stark_ermaessigt": [
+        2.1
+      ],
+      "zwischensatz": []
+    },
+    "HR": {
+      "normal": 25,
+      "ermaessigt": [
+        5,
+        13
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "HU": {
+      "normal": 27,
+      "ermaessigt": [
+        5,
+        18
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "IE": {
+      "normal": 23,
+      "ermaessigt": [
+        9,
+        13.5
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "IT": {
+      "normal": 22,
+      "ermaessigt": [
+        5,
+        10
+      ],
+      "stark_ermaessigt": [
+        4
+      ],
+      "zwischensatz": []
+    },
+    "LT": {
+      "normal": 21,
+      "ermaessigt": [
+        5,
+        12
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "LU": {
+      "normal": 17,
+      "ermaessigt": [
+        8
+      ],
+      "stark_ermaessigt": [
+        3
+      ],
+      "zwischensatz": [
+        14
+      ]
+    },
+    "LV": {
+      "normal": 21,
+      "ermaessigt": [
+        5,
+        12
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "MT": {
+      "normal": 18,
+      "ermaessigt": [
+        5,
+        7
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": [
+        12
+      ]
+    },
+    "NL": {
+      "normal": 21,
+      "ermaessigt": [
+        9
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "PL": {
+      "normal": 23,
+      "ermaessigt": [
+        5,
+        8
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "PT": {
+      "normal": 23,
+      "ermaessigt": [
+        6,
+        13
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": [
+        13
+      ]
+    },
+    "RO": {
+      "normal": 21,
+      "ermaessigt": [
+        11
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "SE": {
+      "normal": 25,
+      "ermaessigt": [
+        6,
+        12
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "SI": {
+      "normal": 22,
+      "ermaessigt": [
+        5,
+        9.5
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    },
+    "SK": {
+      "normal": 23,
+      "ermaessigt": [
+        5,
+        19
+      ],
+      "stark_ermaessigt": [],
+      "zwischensatz": []
+    }
+  }
+}

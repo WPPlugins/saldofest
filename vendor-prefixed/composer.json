@@ -1,0 +1,30 @@
+{
+    "name": "saldofest/einvoice-build",
+    "description": "Build project of the e-invoice libraries in this plugin: fetches horstoeko/zugferd and its dependencies; php-scoper moves them under the Saldofest\\Vendor prefix into vendor-prefixed/. The packages under 'replace' are left out on purpose: no plugin path reaches them (validators that download and run Java, a PDF parser, polyfills the e-invoice requirements make unnecessary).",
+    "type": "project",
+    "version": "1.0.0",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1",
+        "horstoeko/zugferd": "^1.0.132",
+        "setasign/tfpdf": "^1.33"
+    },
+    "replace": {
+        "phpstan/phpdoc-parser": "*",
+        "smalot/pdfparser": "*",
+        "symfony/finder": "*",
+        "symfony/polyfill-mbstring": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/process": "*",
+        "symfony/translation-contracts": "*",
+        "symfony/validator": "*"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.1.32",
+            "ext-gd": "8.1.32"
+        },
+        "sort-packages": true
+    }
+}

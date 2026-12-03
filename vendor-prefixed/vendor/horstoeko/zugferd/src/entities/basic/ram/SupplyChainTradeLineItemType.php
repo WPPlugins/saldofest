@@ -1,0 +1,132 @@
+<?php
+
+namespace Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram;
+
+/**
+ * Class representing SupplyChainTradeLineItemType
+ *
+ * XSD Type: SupplyChainTradeLineItemType
+ */
+class SupplyChainTradeLineItemType
+{
+    /**
+     * @var \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\DocumentLineDocumentType|null $associatedDocumentLineDocument
+     */
+    private $associatedDocumentLineDocument = null;
+    /**
+     * @var \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\TradeProductType|null $specifiedTradeProduct
+     */
+    private $specifiedTradeProduct = null;
+    /**
+     * @var \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeAgreementType|null $specifiedLineTradeAgreement
+     */
+    private $specifiedLineTradeAgreement = null;
+    /**
+     * @var \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeDeliveryType|null $specifiedLineTradeDelivery
+     */
+    private $specifiedLineTradeDelivery = null;
+    /**
+     * @var \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeSettlementType|null $specifiedLineTradeSettlement
+     */
+    private $specifiedLineTradeSettlement = null;
+    /**
+     * Gets as associatedDocumentLineDocument
+     *
+     * @return \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\DocumentLineDocumentType|null
+     */
+    public function getAssociatedDocumentLineDocument()
+    {
+        return $this->associatedDocumentLineDocument;
+    }
+    /**
+     * Sets a new associatedDocumentLineDocument
+     *
+     * @param  \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\DocumentLineDocumentType $associatedDocumentLineDocument
+     * @return self
+     */
+    public function setAssociatedDocumentLineDocument(\Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\DocumentLineDocumentType $associatedDocumentLineDocument)
+    {
+        $this->associatedDocumentLineDocument = $associatedDocumentLineDocument;
+        return $this;
+    }
+    /**
+     * Gets as specifiedTradeProduct
+     *
+     * @return \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\TradeProductType|null
+     */
+    public function getSpecifiedTradeProduct()
+    {
+        return $this->specifiedTradeProduct;
+    }
+    /**
+     * Sets a new specifiedTradeProduct
+     *
+     * @param  \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\TradeProductType $specifiedTradeProduct
+     * @return self
+     */
+    public function setSpecifiedTradeProduct(\Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\TradeProductType $specifiedTradeProduct)
+    {
+        $this->specifiedTradeProduct = $specifiedTradeProduct;
+        return $this;
+    }
+    /**
+     * Gets as specifiedLineTradeAgreement
+     *
+     * @return \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeAgreementType|null
+     */
+    public function getSpecifiedLineTradeAgreement()
+    {
+        return $this->specifiedLineTradeAgreement;
+    }
+    /**
+     * Sets a new specifiedLineTradeAgreement
+     *
+     * @param  \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeAgreementType $specifiedLineTradeAgreement
+     * @return self
+     */
+    public function setSpecifiedLineTradeAgreement(\Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeAgreementType $specifiedLineTradeAgreement)
+    {
+        $this->specifiedLineTradeAgreement = $specifiedLineTradeAgreement;
+        return $this;
+    }
+    /**
+     * Gets as specifiedLineTradeDelivery
+     *
+     * @return \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeDeliveryType|null
+     */
+    public function getSpecifiedLineTradeDelivery()
+    {
+        return $this->specifiedLineTradeDelivery;
+    }
+    /**
+     * Sets a new specifiedLineTradeDelivery
+     *
+     * @param  \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeDeliveryType $specifiedLineTradeDelivery
+     * @return self
+     */
+    public function setSpecifiedLineTradeDelivery(\Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeDeliveryType $specifiedLineTradeDelivery)
+    {
+        $this->specifiedLineTradeDelivery = $specifiedLineTradeDelivery;
+        return $this;
+    }
+    /**
+     * Gets as specifiedLineTradeSettlement
+     *
+     * @return \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeSettlementType|null
+     */
+    public function getSpecifiedLineTradeSettlement()
+    {
+        return $this->specifiedLineTradeSettlement;
+    }
+    /**
+     * Sets a new specifiedLineTradeSettlement
+     *
+     * @param  \Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeSettlementType $specifiedLineTradeSettlement
+     * @return self
+     */
+    public function setSpecifiedLineTradeSettlement(\Saldofest\Vendor\horstoeko\zugferd\entities\basic\ram\LineTradeSettlementType $specifiedLineTradeSettlement)
+    {
+        $this->specifiedLineTradeSettlement = $specifiedLineTradeSettlement;
+        return $this;
+    }
+}

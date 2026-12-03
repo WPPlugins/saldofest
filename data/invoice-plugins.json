@@ -1,0 +1,60 @@
+{
+  "_meta": "Erkennungsliste rechnungsstellender Fremd-Plugins (Blaupause 5.9.7; Paket 4, LGP-0425-007). Schluessel = Kennung (das uebliche Plugin-Verzeichnis), name = Anzeigename fuer die Meldungen. Ein Eintrag gilt als aktiv, wenn eines seiner Merkmale zutrifft: ein Verzeichnis aus verzeichnisse (auch mit Anhang wie -main, -master oder einer Fassungsnummer, so wie ein ZIP von GitHub oder eine Versionsdatei es entpackt), eine Klasse aus klassen oder eine Konstante aus konstanten. option: nur dann ein Rechnungs-Plugin, wenn diese Einstellung den Wert traegt (Rechnungen sind dort ein abschaltbarer Teil). nummer_meta: Metafelder, in denen das Plugin seine Rechnungsnummer an der Bestellung ablegt, in der Reihenfolge, in der sie gelesen werden - ein Name, oder {meta, teil}, wenn die Nummer ein Teil eines gespeicherten Felds ist (Paket 4: die Liste fremde-rechnungsnummern.json ist hier aufgegangen; dieselben Felder halten eine zweite Rechnung an, tragen die Buchung und nennen im Assistenten die zuletzt vergebene Nummer). anhang: die Einstellung, mit der das Plugin seine Rechnung an Kundenmails haengt. Merkmale beim Ergaenzen gegen den Quelltext des Plugins pruefen. Die Datei liegt im Plugin-Ordner: Eine Ergaenzung erreicht die Shops mit der naechsten Plugin-Fassung, bis dahin ueber den Filter saldofest_rechnungs_plugins. Bewusst nicht in der Liste: Germanized fuer WooCommerce (kostenlos) - es stellt keine Rechnungen aus, das tut Germanized Pro (LGP-5055-003).",
+  "plugins": {
+    "woocommerce-germanized-pro": {
+      "name": "Germanized Pro",
+      "klassen": ["WooCommerce_Germanized_Pro"]
+    },
+    "woocommerce-german-market": {
+      "name": "German Market",
+      "nummer_meta": ["_wp_wc_running_invoice_number"]
+    },
+    "woocommerce-pdf-invoices-packing-slips": {
+      "name": "PDF Invoices & Packing Slips for WooCommerce",
+      "klassen": ["WPO_WCPDF"],
+      "nummer_meta": [{"meta": "_wcpdf_invoice_number_data", "teil": "formatted_number"}, "_wcpdf_formatted_invoice_number", "_wcpdf_invoice_number"],
+      "anhang": {
+        "option": "wpo_wcpdf_documents_settings_invoice",
+        "schluessel": "attach_to_email_ids",
+        "aktiv": "enabled"
+      }
+    },
+    "woorechnung": {
+      "name": "Faktur Pro (WooRechnung)"
+    },
+    "woocommerce-pdf-invoices": {
+      "name": "WooCommerce PDF Invoices",
+      "nummer_meta": ["_bewpi_invoice_number"]
+    },
+    "yith-woocommerce-pdf-invoice": {
+      "name": "YITH WooCommerce PDF Invoice",
+      "verzeichnisse": ["yith-woocommerce-pdf-invoice", "yith-woocommerce-pdf-invoice-premium"],
+      "konstanten": ["YITH_YWPI_VERSION", "YITH_YWPI_PREMIUM"],
+      "nummer_meta": ["_ywpi_invoice_number"]
+    },
+    "print-invoices-packing-slip-labels-for-woocommerce": {
+      "name": "WebToffee PDF Invoices, Packing Slips and Delivery Notes",
+      "konstanten": ["WF_PKLIST_VERSION"],
+      "nummer_meta": ["wf_invoice_number"]
+    },
+    "woocommerce-delivery-notes": {
+      "name": "Print Invoice & Delivery Notes for WooCommerce",
+      "klassen": ["WooCommerce_Delivery_Notes"],
+      "nummer_meta": ["_wcdn_invoice_number"]
+    },
+    "woocommerce-jetpack": {
+      "name": "Booster for WooCommerce (PDF-Rechnungen)",
+      "verzeichnisse": ["woocommerce-jetpack", "booster-plus-for-woocommerce", "booster-elite-for-woocommerce"],
+      "option": {
+        "name": "wcj_pdf_invoicing_enabled",
+        "soll": "yes"
+      }
+    },
+    "woo-jtl-connector": {
+      "name": "JTL-Connector (Rechnungen aus JTL-Wawi)"
+    },
+    "einvoicing-for-woocommerce": {
+      "name": "E-Invoicing for WooCommerce"
+    }
+  }
+}

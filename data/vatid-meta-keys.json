@@ -1,0 +1,20 @@
+{
+  "_meta": "Bestell-Metafelder, in denen verbreitete Plugins die Kaeufer-USt-IdNr. ablegen (Blaupause 5.9.7, Prioritaetskette Schritt 1; Reihenfolge = Prioritaet). Saldofests eigenes Checkout-Feld (_saldofest_billing_vat_id) steht bewusst am Ende der Kette. Paket 3 (LGP-0230-002): dazu die beiden verbreiteten kostenlosen EU-USt-IdNr.-Plugins - Aelia „EU VAT Assistant“ (vat_number, ohne Unterstrich) und WPFactory „EU/UK VAT Validation Manager“ (_billing_eu_vat_number). Ohne sie stand eine gepruefte, steuerfrei gestellte Bestellung mit R8 rot und ohne Rechnung da.",
+  "meta_keys": [
+    "_billing_vat_id",
+    "_billing_vat",
+    "_vat_number",
+    "_billing_vat_number",
+    "vat_number",
+    "_billing_eu_vat_number",
+    "_saldofest_billing_vat_id"
+  ],
+  "_plugins": "Verzeichnisnamen von Plugins, die an der Kasse ein eigenes USt-IdNr.-Feld anbieten. Ist eines aktiv, zeigt Saldofest sein eigenes Feld nicht - zwei Felder fuer dieselbe Nummer, und eines davon bliebe wirkungslos (Blaupause 5.9.7, Schritt 2). Paket 4 (LGP-5055-002): Das kostenlose Germanized bringt kein solches Feld (nur Germanized Pro) - mit ihm stand ein Shop ganz ohne Feld da.",
+  "plugins": {
+    "woocommerce-eu-vat-assistant": "Aelia EU VAT Assistant",
+    "eu-vat-for-woocommerce": "EU/UK VAT Validation Manager (WPFactory)",
+    "woocommerce-eu-vat-number": "WooCommerce EU VAT Number",
+    "woocommerce-germanized-pro": "Germanized Pro",
+    "woocommerce-german-market": "German Market"
+  }
+}

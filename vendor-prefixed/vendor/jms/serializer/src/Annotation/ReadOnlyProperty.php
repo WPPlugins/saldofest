@@ -1,0 +1,24 @@
+<?php
+
+declare (strict_types=1);
+namespace Saldofest\Vendor\JMS\Serializer\Annotation;
+
+/**
+ * @Annotation
+ * @Target({"CLASS","PROPERTY"})
+ *
+ * @final
+ */
+#[\Attribute(\Attribute::TARGET_CLASS | \Attribute::TARGET_PROPERTY)]
+class ReadOnlyProperty implements SerializerAttribute
+{
+    use AnnotationUtilsTrait;
+    /**
+     * @var bool
+     */
+    public $readOnly = \true;
+    public function __construct(array $values = [], bool $readOnly = \true)
+    {
+        $this->loadAnnotationParameters(get_defined_vars());
+    }
+}
